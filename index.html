@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="theme-color" content="#0a0a0f"/>
+<title>Arena Champions</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --gold:#FFB800;--gold-dark:#cc9200;--green:#00d68f;--red:#ff4d4d;--blue:#4d9fff;
+  --bg:#0a0a0f;--surface:#13131a;--surface2:#1c1c27;--surface3:#24243a;
+  --border:#ffffff14;--border2:#ffffff22;--text:#f0f0f0;--text2:#a0a0b8;--text3:#404058;
+  --radius:12px;--radius-sm:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--border2)}
+
+/* TOPBAR */
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:8px 12px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--gold);letter-spacing:.08em}
+.logo-sub{font-size:8px;color:var(--text2)}
+.wallets{display:flex;gap:4px;align-items:center}
+.wpill{background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:3px 8px;font-size:11px;font-weight:700}
+.w-s{color:var(--gold)}.w-c{color:var(--green)}
+.help-btn{width:24px;height:24px;border-radius:50%;background:var(--surface2);border:1px solid var(--border2);color:var(--text2);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-left:4px}
+
+/* TABS */
+.tabs{display:flex;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:48px;padding:9px 4px;border:none;background:transparent;color:var(--text2);font-family:'Outfit',sans-serif;font-size:9px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tab .ti{font-size:15px}
+.tab.on{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* SECTIONS */
+.sec{display:none;padding:10px;padding-bottom:80px;animation:fadeIn .2s ease}
+.sec.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:9px}
+.card-title{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.05em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+
+/* BUTTONS */
+.btn{padding:9px 14px;border-radius:var(--radius-sm);font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;cursor:pointer;border:none;transition:all .15s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:#000}
+.btn-green{background:var(--green);color:#000}
+.btn-red{background:var(--red);color:#fff}
+.btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border2)}
+.btn-full{width:100%;padding:12px;font-size:13px}
+.btn-sm{padding:5px 9px;font-size:10px}
+
+/* FORM */
+.flabel{display:block;font-size:10px;font-weight:600;color:var(--text2);margin-bottom:3px;text-transform:uppercase;letter-spacing:.05em}
+.finput,.fsel{width:100%;padding:8px 10px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-family:'Outfit',sans-serif;font-size:13px}
+.finput:focus,.fsel:focus{outline:none;border-color:var(--gold)}
+.fsel option{background:var(--surface2)}
+.fg{margin-bottom:9px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* CHAMPS GRID */
+.champs-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.cc{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:8px 4px;text-align:center;cursor:pointer;transition:all .2s}
+.cc:hover,.cc.sel{border:2px solid var(--gold);background:var(--surface3)}
+.ce{font-size:28px;display:block;margin-bottom:2px}
+.cn{font-size:11px;font-weight:700}
+.ct{font-size:9px;color:var(--text2);margin-bottom:4px}
+.srow2{display:flex;align-items:center;gap:2px;margin-top:2px}
+.sbar2{flex:1;height:3px;background:var(--bg);border-radius:2px;overflow:hidden}
+.slbl2{font-size:8px;color:var(--text3);width:18px}
+
+/* CONDICION */
+.cond-wrap{margin-bottom:10px}
+.cond-head{display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px}
+.cond-bar{height:10px;background:var(--bg);border-radius:5px;overflow:hidden}
+.cond-fill{height:100%;border-radius:5px;transition:width .6s}
+
+/* STATS */
+.stat-row{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.stat-lbl{font-size:10px;color:var(--text2);width:72px}
+.stat-bar{flex:1;height:5px;background:var(--bg);border-radius:3px;overflow:hidden}
+.stat-fill{height:100%;border-radius:3px;transition:width .5s}
+.stat-val{font-size:10px;font-weight:700;width:22px;text-align:right}
+
+/* COMIDA GRID */
+.food-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.food-item{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px;display:flex;align-items:center;gap:7px;cursor:pointer;transition:border .15s}
+.food-item:hover{border-color:var(--gold)}
+.food-ico{font-size:20px;flex-shrink:0}
+.food-name{font-size:11px;font-weight:700}
+.food-desc{font-size:9px;color:var(--text2)}
+.food-cost{font-size:10px;color:var(--gold);font-weight:700;margin-top:2px}
+
+/* POZO */
+.pozo-box{background:linear-gradient(135deg,#1a1500,#241c00);border:1px solid var(--gold-dark);border-radius:var(--radius);padding:12px;text-align:center;margin-bottom:9px}
+.pozo-num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--gold)}
+.pozo-lbl{font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.pozo-meta{display:flex;justify-content:center;gap:14px;margin-top:6px;font-size:10px}
+.pm{display:flex;flex-direction:column;align-items:center;gap:1px}
+.pm-v{font-weight:700}.pm-l{color:var(--text2)}
+
+/* ROOMS */
+.room-row{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:10px;margin-bottom:6px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:border .15s}
+.room-row:hover{border-color:var(--gold)}
+.badge{font-size:9px;padding:2px 6px;border-radius:8px;font-weight:700}
+.bw{background:#2a1e00;color:var(--gold)}.bl{background:#002a1a;color:var(--green)}.bd{background:var(--surface3);color:var(--text2)}
+
+/* ===== COMPETENCIA FULLSCREEN ===== */
+.race-fullscreen{position:fixed;inset:0;background:#000;z-index:999;display:none;flex-direction:column;overflow:hidden}
+.race-fullscreen.show{display:flex}
+.race-header{background:linear-gradient(135deg,#1a1200,#000);padding:8px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--gold-dark);flex-shrink:0}
+.race-title{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--gold);letter-spacing:.06em}
+.race-round{font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--text2)}
+.race-pozo{font-size:11px;color:var(--green);font-weight:700}
+
+/* TRACK GRANDE */
+.race-track-area{flex:1;display:flex;flex-direction:column;justify-content:space-around;padding:8px 6px;position:relative;overflow:hidden}
+.race-bg{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0a1a0a 0px,#0a1a0a 1px,transparent 1px,transparent 40px);opacity:.3}
+.track-lane{position:relative;height:70px;background:linear-gradient(135deg,#0d150d,#111a11);border:1px solid #1a2a1a;border-radius:10px;overflow:hidden;margin-bottom:4px;display:flex;align-items:center}
+.track-lane.horse{height:80px;background:linear-gradient(135deg,#1a1000,#201500)}
+.track-lane.boxer{height:75px;background:linear-gradient(135deg,#1a0000,#200500)}
+.track-lane.swimmer{height:70px;background:linear-gradient(135deg,#001020,#001530)}
+.lane-info{width:58px;padding:0 6px;flex-shrink:0;z-index:2}
+.lane-emoji{font-size:22px;display:block;text-align:center}
+.lane-pname{font-size:8px;font-weight:700;color:var(--text);text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lane-cond-mini{height:3px;border-radius:2px;margin-top:3px;background:var(--bg);overflow:hidden}
+.lane-cond-fill{height:100%;border-radius:2px;transition:width .3s}
+.lane-track{flex:1;position:relative;height:100%}
+.race-runner{position:absolute;font-size:26px;top:50%;transform:translateY(-50%);transition:left .18s linear;filter:drop-shadow(0 0 6px rgba(255,184,0,.5));z-index:3}
+.race-runner.horse{font-size:32px}
+.race-finish{position:absolute;right:6px;top:0;bottom:0;width:3px;background:var(--red);z-index:4}
+.race-finish::before{content:"🏁";position:absolute;top:50%;transform:translateY(-50%);right:4px;font-size:14px}
+.dist-marker{position:absolute;top:0;bottom:0;width:1px;background:#ffffff11}
+/* Obstáculos decorativos */
+.obs{position:absolute;font-size:14px;top:50%;transform:translateY(-50%);z-index:1;opacity:.6}
+
+/* FOOD OVERLAY durante carrera */
+.food-overlay{position:absolute;right:0;top:0;bottom:0;width:52px;background:rgba(0,0,0,.8);border-left:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-around;padding:4px;z-index:5}
+.food-btn{font-size:18px;cursor:pointer;text-align:center;padding:3px;border-radius:5px;border:1px solid transparent;transition:all .15s;line-height:1}
+.food-btn:hover{border-color:var(--gold);background:rgba(255,184,0,.2)}
+.food-btn.used{opacity:.3;pointer-events:none}
+.food-btn-lbl{font-size:7px;color:var(--text2);text-align:center;margin-top:1px}
+.food-cost-lbl{font-size:7px;color:var(--gold);text-align:center}
+
+/* NARRACIÓN */
+.race-narr{background:rgba(0,0,0,.9);border-top:1px solid var(--border);padding:6px 10px;flex-shrink:0;height:80px;overflow-y:auto}
+.narr-line{font-size:11px;color:var(--text2);padding:2px 0;line-height:1.4}
+.narr-event{color:var(--gold);font-weight:700}
+.narr-danger{color:var(--red);font-weight:700}
+.narr-win{color:var(--green);font-weight:700;font-size:12px}
+.narr-food{color:#a8ff78;font-weight:600}
+
+/* RESULT OVERLAY */
+.result-overlay{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px}
+.result-overlay.show{display:flex}
+.result-box{background:var(--surface);border-radius:20px;padding:20px;width:100%;max-width:360px;text-align:center;animation:popIn .3s ease}
+@keyframes popIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.result-ico{font-size:52px;display:block;margin-bottom:10px}
+.result-title{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.06em;margin-bottom:8px}
+.result-sub{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:14px}
+
+/* PAGO */
+.pago-method{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.copy-btn{margin-left:auto;padding:4px 8px;background:var(--surface3);border:1px solid var(--border2);border-radius:6px;color:var(--text2);font-size:10px;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:600;flex-shrink:0}
+
+/* RECARGAR */
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:9px}
+.ritem{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:9px 5px;text-align:center;cursor:pointer;transition:all .2s}
+.ritem:hover,.ritem.sel{border-color:var(--gold)}
+.r-amt{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--gold)}
+.r-lbl{font-size:9px;color:var(--text2);margin:1px 0}
+.r-bonus{font-size:9px;color:var(--green);font-weight:700}
+
+/* HISTORIAL */
+.hist-row{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.sc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:9px}
+.sc{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:9px;text-align:center}
+.sc-n{font-family:'Bebas Neue',sans-serif;font-size:20px}
+.sc-l{font-size:9px;color:var(--text2);margin-top:1px}
+
+/* NOTIF */
+.notif{border-radius:var(--radius-sm);padding:8px 12px;font-size:11px;font-weight:600;margin-bottom:7px;display:none;align-items:center;gap:6px;position:sticky;top:56px;z-index:90}
+.notif.show{display:flex}
+.nok{background:#001a0d;border:1px solid var(--green);color:var(--green)}
+.nfail{background:#1a0000;border:1px solid var(--red);color:var(--red)}
+.ninfo{background:#001020;border:1px solid var(--blue);color:var(--blue)}
+
+/* ID JUGADOR */
+.id-badge{background:linear-gradient(135deg,#1a1200,#241800);border:1px solid var(--gold-dark);border-radius:var(--radius);padding:12px;text-align:center;margin-bottom:10px}
+.id-num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--gold);letter-spacing:.1em}
+.id-lbl{font-size:10px;color:var(--text2);margin-bottom:4px}
+
+/* TUTORIAL */
+.tut-overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:2000;display:flex;align-items:center;justify-content:center;padding:14px}
+.tut-box{background:var(--surface);border:1px solid var(--gold-dark);border-radius:18px;width:100%;max-width:360px;overflow:hidden}
+.tut-head{background:linear-gradient(135deg,#1a1200,#241800);padding:16px;text-align:center;border-bottom:1px solid var(--gold-dark)}
+.tut-body{padding:16px}
+.tut-tip{background:var(--surface2);border-left:3px solid var(--gold);border-radius:6px;padding:9px 11px;font-size:11px;color:var(--gold);margin-bottom:12px}
+.tut-foot{display:flex;gap:7px}
+
+@media(max-width:360px){.champs-g{grid-template-columns:repeat(2,1fr)}.rec-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- TUTORIAL -->
+<div class="tut-overlay" id="tutOverlay">
+  <div class="tut-box">
+    <div class="tut-head">
+      <div style="font-size:40px" id="tutIco">🏆</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);letter-spacing:.06em" id="tutH">ARENA CHAMPIONS</div>
+    </div>
+    <div class="tut-body">
+      <div style="display:flex;gap:4px;justify-content:center;margin-bottom:12px" id="tutProg"></div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.8;margin-bottom:10px" id="tutDesc"></div>
+      <div class="tut-tip" id="tutTip"></div>
+      <div class="tut-foot">
+        <button style="flex:1;padding:10px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-sm);color:var(--text2);font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:pointer" onclick="cerrarTut()">Saltar</button>
+        <button style="flex:2;padding:10px;background:var(--gold);border:none;border-radius:var(--radius-sm);color:#000;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:.06em;cursor:pointer" id="tutBtn" onclick="tutNext()">SIGUIENTE →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT OVERLAY -->
+<div class="result-overlay" id="resultOverlay">
+  <div class="result-box" id="resultBox"></div>
+</div>
+
+<!-- RACE FULLSCREEN -->
+<div class="race-fullscreen" id="raceFS">
+  <div class="race-header">
+    <div>
+      <div class="race-title" id="raceTitle">🐴 HIPÓDROMO</div>
+      <div class="race-round" id="raceRound">Vuelta 1/4</div>
+    </div>
+    <div style="text-align:right">
+      <div class="race-pozo" id="racePozoLbl">Pozo: S/. 0</div>
+      <div style="font-size:9px;color:var(--text2)" id="raceJugLbl">0 jugadores</div>
+    </div>
+  </div>
+  <div class="race-track-area" id="raceTrackArea">
+    <div class="race-bg"></div>
+  </div>
+  <div class="race-narr" id="raceNarr"></div>
+</div>
+
+<!-- NOTIF -->
+<div class="notif nok" id="notif"></div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div>
+    <div class="logo">🏆 Arena Champions</div>
+    <div class="logo-sub">Entrena · Compite · Gana soles reales</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:4px">
+    <div class="wallets">
+      <div class="wpill">🪙<span class="w-s" id="wSoles">S/.0</span></div>
+      <div class="wpill">📊<span class="w-c" id="wCasa">S/.0</span></div>
+    </div>
+    <button class="help-btn" onclick="abrirTut()">?</button>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab on" onclick="goTab('inicio',this)"><span class="ti">🏠</span>Inicio</button>
+  <button class="tab" onclick="goTab('campeon',this)"><span class="ti">⭐</span>Campeón</button>
+  <button class="tab" onclick="goTab('sala',this)"><span class="ti">🎮</span>Sala</button>
+  <button class="tab" onclick="goTab('recargar',this)"><span class="ti">💳</span>Recargar</button>
+  <button class="tab" onclick="goTab('historial',this)"><span class="ti">📋</span>Historial</button>
+  <button class="tab" onclick="goTab('admin',this)"><span class="ti">🔐</span>Admin</button>
+</div>
+
+<!-- INICIO -->
+<div class="sec on" id="sec-inicio">
+  <div style="background:linear-gradient(135deg,#1a1200,#0a0a0f);border:1px solid var(--gold-dark);border-radius:var(--radius);padding:14px;text-align:center;margin-bottom:9px">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--gold);letter-spacing:.06em">ARENA CHAMPIONS</div>
+    <div style="font-size:11px;color:var(--text2);margin:4px 0 10px">El juego más realista de apuestas — difícil como la vida real</div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px">
+      <span style="background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:3px 9px;font-size:10px;color:var(--text2)">🐴 Hipódromo 4 vueltas</span>
+      <span style="background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:3px 9px;font-size:10px;color:var(--text2)">🥊 Boxeo 6 rounds</span>
+      <span style="background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:3px 9px;font-size:10px;color:var(--text2)">🏊 Natación 4 estilos</span>
+      <span style="background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:3px 9px;font-size:10px;color:var(--text2)">🏃 Atletismo 3 vueltas</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">⚠️ Antes de jugar — lee esto</div>
+    <div style="background:#1a0500;border:1px solid #ff6b0033;border-radius:var(--radius-sm);padding:10px;margin-bottom:9px;font-size:11px;color:#ff9944;line-height:1.9">
+      🔴 Saldo inicial: <strong>S/. 0</strong> — Recarga primero<br>
+      🔴 Campeón empieza al <strong>1% condición</strong> — aliméntalo antes de competir<br>
+      🔴 <strong>Solo jugadores reales</strong> — no hay bots<br>
+      🔴 Si condición llega a <strong>0% muere</strong> para siempre<br>
+      🔴 Cada deporte tiene su <strong>propia comida y entrenamiento</strong><br>
+      🔴 Durante la carrera puedes <strong>dar comida en vivo</strong> al costado
+    </div>
+    <div style="background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:10px;margin-bottom:9px">
+      <div style="font-size:11px;font-weight:700;color:var(--text);margin-bottom:5px">Tu ID de jugador:</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--gold);text-align:center;letter-spacing:.1em" id="myIdDisplay">---</div>
+      <div style="font-size:10px;color:var(--text2);text-align:center;margin-top:3px">Comparte este ID al recargar para que te lleguen las monedas</div>
+    </div>
+    <button class="btn btn-gold btn-full" onclick="abrirTut()">Ver tutorial →</button>
+  </div>
+</div>
+
+<!-- CAMPEON -->
+<div class="sec" id="sec-campeon">
+  <div class="card">
+    <div class="card-title">⭐ Elige tu campeón</div>
+    <div style="background:#1a0500;border:1px solid #ff6b0033;border-radius:var(--radius-sm);padding:8px;margin-bottom:9px;font-size:10px;color:#ff9944">
+      ⚠️ Todos empiezan al 1% condición. Cada uno come diferente. Un caballo come hierba, un boxeador proteínas, un nadador carbohidratos.
+    </div>
+    <div class="champs-g" id="champsGrid"></div>
+    <button class="btn btn-gold btn-full" onclick="confirmarChamp()">✓ Elegir este campeón</button>
+  </div>
+  <div class="card" id="panelCuidar" style="display:none">
+    <div class="card-title">❤️ <span id="champNameTitle" style="color:var(--gold)"></span></div>
+    <div class="cond-wrap">
+      <div class="cond-head"><span style="font-weight:700" id="condLbl">Condición física</span><span id="condPct" style="color:var(--red);font-weight:700">1%</span></div>
+      <div class="cond-bar"><div class="cond-fill" id="condFill" style="width:1%;background:var(--red)"></div></div>
+      <div style="font-size:10px;margin-top:3px" id="condStatus"></div>
+    </div>
+    <div id="statsDisplay" style="margin-bottom:10px"></div>
+    <div style="font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;font-weight:600;margin-bottom:6px">Comida y cuidados de <span id="champNameFood"></span>:</div>
+    <div class="food-grid" id="foodGrid"></div>
+  </div>
+</div>
+
+<!-- SALA -->
+<div class="sec" id="sec-sala">
+  <div style="background:#001520;border:1px solid #4d9fff33;border-radius:var(--radius);padding:11px;margin-bottom:9px;text-align:center">
+    <div style="font-size:18px;margin-bottom:4px">👥</div>
+    <div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:3px">Solo jugadores reales — Sin bots</div>
+    <div style="font-size:10px;color:var(--text2)">Crea una sala y comparte el link. Mínimo 2 personas reales.</div>
+    <div style="font-size:10px;color:var(--green);font-weight:700;margin-top:5px">arena-champions.vercel.app</div>
+  </div>
+  <div class="card">
+    <div class="card-title">➕ Crear sala</div>
+    <div class="fg"><label class="flabel">Nombre de sala</label><input class="finput" id="salaName" placeholder="Ej: Gran hipódromo del sábado"/></div>
+    <div class="frow">
+      <div class="fg"><label class="flabel">Competencia</label>
+        <select class="fsel" id="salaType">
+          <option value="caballos">🐴 Hipódromo (4 vueltas)</option>
+          <option value="boxeo">🥊 Boxeo (6 rounds)</option>
+          <option value="natacion">🏊 Natación (4 estilos)</option>
+          <option value="carrera">🏃 Atletismo (3 vueltas)</option>
+        </select>
+      </div>
+      <div class="fg"><label class="flabel">Max jugadores</label>
+        <select class="fsel" id="salaMax">
+          <option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="6">6</option>
+          <option value="10">10</option><option value="999">Sin límite</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg"><label class="flabel">Apuesta por jugador (S/.) mín. S/.1</label><input class="finput" id="salaApuesta" type="number" placeholder="Ej: 10" min="1" step="0.5"/></div>
+    <button class="btn btn-gold btn-full" onclick="crearSala()">🎮 Crear sala</button>
+  </div>
+  <div class="card">
+    <div class="card-title">🚪 Salas activas</div>
+    <div id="roomList"><div style="text-align:center;padding:1.5rem;color:var(--text3);font-size:11px">No hay salas activas</div></div>
+  </div>
+</div>
+
+<!-- RECARGAR -->
+<div class="sec" id="sec-recargar">
+  <div class="card">
+    <div class="card-title">🪙 Tu ID de jugador</div>
+    <div class="id-badge">
+      <div class="id-lbl">Al recargar envía este ID para que lleguen tus monedas:</div>
+      <div class="id-num" id="myIdRec">---</div>
+      <div style="font-size:9px;color:var(--text2);margin-top:3px">Guárdalo bien — es tu identidad en el juego</div>
+      <button class="btn btn-sm btn-ghost" style="margin-top:7px" onclick="copiarId()">📋 Copiar mi ID</button>
+    </div>
+    <div style="font-size:10px;font-weight:600;color:var(--text2);margin-bottom:7px;text-transform:uppercase;letter-spacing:.05em">Selecciona el monto:</div>
+    <div class="rec-grid" id="recGrid"></div>
+    <div id="recSelBox" style="display:none;margin-bottom:9px">
+      <div style="background:var(--surface2);border:1px solid var(--gold-dark);border-radius:var(--radius);padding:10px;text-align:center">
+        <div style="font-size:10px;color:var(--text2);margin-bottom:2px">Monto:</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--gold)" id="recSelAmt">S/. 0</div>
+        <div style="font-size:10px;color:var(--green)" id="recSelBonus"></div>
+      </div>
+    </div>
+  </div>
+  <div style="background:linear-gradient(135deg,#0d1a0d,#0d1500);border:1px solid #00d68f44;border-radius:var(--radius);padding:12px;margin-bottom:9px">
+    <div style="font-size:11px;font-weight:700;color:var(--green);margin-bottom:8px">💚 Paga aquí y envía tu ID:</div>
+    <div class="pago-method">
+      <div style="font-size:22px">💚</div>
+      <div style="flex:1">
+        <div style="font-size:11px;font-weight:700">Yape</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--gold)">935013565</div>
+        <div style="font-size:9px;color:var(--text2)">Osmar Deivis Herrera Lozano</div>
+      </div>
+      <button class="copy-btn" onclick="copiar('935013565','Yape')">Copiar</button>
+    </div>
+    <div class="pago-method">
+      <div style="font-size:22px">💙</div>
+      <div style="flex:1">
+        <div style="font-size:11px;font-weight:700">BCP Soles</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--gold)">19106028717012</div>
+        <div style="font-size:9px;color:var(--text2)">Osmar Deivis Herrera Lozano</div>
+      </div>
+      <button class="copy-btn" onclick="copiar('19106028717012','BCP')">Copiar</button>
+    </div>
+    <div class="pago-method">
+      <div style="font-size:22px">🔢</div>
+      <div style="flex:1">
+        <div style="font-size:11px;font-weight:700">CCI Interbancario</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:12px;color:var(--gold)">00219110602871701253</div>
+        <div style="font-size:9px;color:var(--text2)">Osmar Deivis Herrera Lozano</div>
+      </div>
+      <button class="copy-btn" onclick="copiar('00219110602871701253','CCI')">Copiar</button>
+    </div>
+    <div style="font-size:10px;color:var(--text2);margin-top:7px;line-height:1.7">📸 Yapea → captura → envía al WhatsApp junto con <strong style="color:var(--gold)">tu ID de jugador</strong> → acreditamos en minutos.</div>
+    <button style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:9px;padding:10px;background:#25D366;border:none;border-radius:var(--radius-sm);color:#000;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;cursor:pointer" onclick="abrirWA()">
+      📱 Enviar comprobante por WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- HISTORIAL -->
+<div class="sec" id="sec-historial">
+  <div class="sc-row">
+    <div class="sc"><div class="sc-n" style="color:var(--text)" id="stP">0</div><div class="sc-l">Partidas</div></div>
+    <div class="sc"><div class="sc-n" style="color:var(--gold)" id="stA">S/.0</div><div class="sc-l">Apostado</div></div>
+    <div class="sc"><div class="sc-n" style="color:var(--green)" id="stC">S/.0</div><div class="sc-l">Casa</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">📋 Partidas jugadas</div>
+    <div id="histContent"><div style="text-align:center;padding:1.5rem;color:var(--text3);font-size:11px">Sin partidas aún</div></div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="sec" id="sec-admin">
+  <div style="background:linear-gradient(135deg,#0a0020,#150030);border:1px solid #7c3fff55;border-radius:var(--radius);padding:12px;margin-bottom:9px">
+    <div style="font-size:12px;font-weight:700;color:#b07fff;margin-bottom:9px">🔐 Panel Admin — Solo Osmar</div>
+    <div class="fg"><label class="flabel">Contraseña</label><input class="finput" type="password" id="adminPass" placeholder="Contraseña secreta"/></div>
+    <div class="fg"><label class="flabel">ID del jugador (que pagó)</label><input class="finput" id="adminId" placeholder="Ej: 4829571"/></div>
+    <div class="fg"><label class="flabel">Monto a acreditar (S/.)</label><input class="finput" type="number" id="adminMonto" placeholder="Ej: 20.00" min="0.5" step="0.5"/></div>
+    <button class="btn btn-full" style="background:#7c3fff;color:#fff;margin-bottom:9px" onclick="adminAcreditar()">✓ Acreditar saldo al jugador</button>
+    <div style="font-size:10px;color:var(--text2);background:var(--surface);border-radius:var(--radius-sm);padding:9px;line-height:1.9">
+      💡 <strong style="color:var(--text)">Flujo:</strong><br>
+      1. Jugador te Yapea y envía su ID<br>
+      2. Tú entras aquí con tu contraseña<br>
+      3. Ingresas el ID del jugador y el monto<br>
+      4. Clic en Acreditar → el jugador recibe saldo<br><br>
+      <strong style="color:#b07fff">Contraseña: Arena$Osmar2024!</strong>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ CONFIG ============
+const CFG={adminPass:"Arena$Osmar2024!",waNum:"51935013565",comision:0.15};
+
+// ============ ID UNICO ============
+function genId(){
+  let id=localStorage.getItem("ac_pid");
+  if(!id){id=String(Math.floor(1000000+Math.random()*9000000));localStorage.setItem("ac_pid",id);}
+  return id;
+}
+const MY_ID=genId();
+
+// ============ TUTORIAL ============
+const TUTS=[
+  {ico:"🏆",h:"BIENVENIDO",d:"Arena Champions es un juego de apuestas con campeones virtuales. Es difícil y emocionante. Debes cuidar a tu campeón todos los días.",t:"⚠️ Saldo inicial: S/. 0. Campeón al 1% condición. Empieza recargando."},
+  {ico:"🪙",h:"TU ID DE JUGADOR",d:"Tu ID es un número único de 7 cifras. Cuando recargues, envíalo junto con tu comprobante de pago al WhatsApp. Así sabemos a quién acreditar el saldo.",t:"💡 Tu ID: "+MY_ID+" — Guárdalo bien."},
+  {ico:"💳",h:"CÓMO RECARGAR",d:"Ve a 💳 Recargar, elige el monto, Yapea al número indicado y envía la captura + tu ID al WhatsApp. En minutos tienes tu saldo.",t:"💡 Recarga mínima S/. 1. Bonos desde S/. 10."},
+  {ico:"⭐",h:"TU CAMPEÓN",d:"Elige tu campeón. Todos empiezan al 1% de condición. Cada uno come diferente: el caballo come hierba y avena, el boxeador proteínas y carnes, el nadador carbohidratos.",t:"⚠️ Al 1% pierde siempre. Súbelo al 60%+ antes de apostar."},
+  {ico:"🥩",h:"ALIMENTA EN VIVO",d:"Durante la competencia, en el borde derecho de tu campeón aparecen botones de comida. ¡Puedes alimentarlo mientras corre! Cada comida sube condición y puede cambiar el resultado.",t:"💡 Guardar comida para el momento clave puede ganar la carrera."},
+  {ico:"🐴",h:"LAS COMPETENCIAS",d:"Hipódromo: 4 vueltas con obstáculos. Boxeo: 6 rounds. Natación: 4 estilos. Atletismo: 3 vueltas. Narración en vivo como televisión. Si empatan hay ronda extra.",t:"💰 Premio = Pozo − 15%. Con 5 jugadores a S/.10 = ganar S/.42.50"},
+];
+let tutIdx=0;
+function abrirTut(){tutIdx=0;renderTut();document.getElementById("tutOverlay").style.display="flex";}
+function cerrarTut(){document.getElementById("tutOverlay").style.display="none";}
+function tutNext(){if(tutIdx>=TUTS.length-1){cerrarTut();return;}tutIdx++;renderTut();}
+function renderTut(){
+  const t=TUTS[tutIdx];
+  document.getElementById("tutIco").textContent=t.ico;
+  document.getElementById("tutH").textContent=t.h;
+  document.getElementById("tutDesc").textContent=t.d;
+  document.getElementById("tutTip").textContent=t.tip||t.t;
+  document.getElementById("tutProg").innerHTML=TUTS.map((_,i)=>`<div style="width:${i===tutIdx?20:8}px;height:8px;border-radius:4px;background:${i===tutIdx?"var(--gold)":"var(--surface3)"};transition:all .2s"></div>`).join("");
+  document.getElementById("tutBtn").textContent=tutIdx>=TUTS.length-1?"¡EMPEZAR! →":"SIGUIENTE →";
+}
+
+// ============ UTILS ============
+const TIPOS={caballos:"🐴",boxeo:"🥊",natacion:"🏊",carrera:"🏃"};
+const TNOMBRE={caballos:"Hipódromo",boxeo:"Boxeo",natacion:"Natación",carrera:"Atletismo"};
+function cap(v,mn=0,mx=100){return Math.min(Math.max(v,mn),mx);}
+function fmt(n){return"S/. "+parseFloat(n).toFixed(2);}
+function sc(v){return v>=70?"#00d68f":v>=40?"#FFB800":"#ff4d4d";}
+function condColor(v){return v>=70?"#00d68f":v>=40?"#FFB800":v>=15?"#ff9944":"#ff4d4d";}
+function condText(v){return v>=80?"💪 Excelente":v>=60?"✅ Buena forma":v>=40?"⚠️ Regular — entrena más":v>=20?"🔴 Mala — aliméntalo urgente":v>=5?"💀 Crítico — ¡actúa YA!":"☠️ MORIBUNDO";}
+
+let soles=0,casaTotal=0,totalPartidas=0,totalPozo=0;
+let selId=null,myChamp=null;
+let salas=[],historial=[];
+let salaActivaId=null,racing=false;
+let recSelAmt=0,recSelBonus=0;
+
+function upd(){
+  document.getElementById("wSoles").textContent=fmt(soles);
+  document.getElementById("wCasa").textContent=fmt(casaTotal);
+  document.getElementById("myIdDisplay").textContent=MY_ID;
+  document.getElementById("myIdRec").textContent=MY_ID;
+}
+function notif(msg,type="ok"){
+  const n=document.getElementById("notif");
+  n.className=`notif show n${type}`;
+  n.innerHTML=`${type==="ok"?"✅":type==="fail"?"⚠️":"ℹ️"} ${msg}`;
+  clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove("show"),3500);
+}
+function copiar(txt,lbl){
+  navigator.clipboard.writeText(txt).then(()=>notif("Copiado: "+lbl)).catch(()=>notif(lbl+": "+txt,"info"));
+}
+function copiarId(){copiar(MY_ID,"Tu ID "+MY_ID);}
+function goTab(id,el){
+  document.querySelectorAll(".sec").forEach(s=>s.classList.remove("on"));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("on"));
+  document.getElementById("sec-"+id).classList.add("on");
+  if(el&&el.classList)el.classList.add("on");
+  if(id==="sala")renderRooms();
+  if(id==="historial")renderHist();
+}
+
+// ============ CAMPEONES ============
+const CHAMPS=[
+  {id:0,e:"🐴",n:"Trueno Negro",t:"Pura Sangre",sp:"caballos",
+   s:{vel:72,fue:65,res:78,srt:58},
+   comida:[
+    {ico:"🌿",n:"Hierba fresca",d:"+8% cond",c:1,fn:ch=>{ch.cond=cap(ch.cond+8);}},
+    {ico:"🌾",n:"Avena premium",d:"+12% cond,+3 RES",c:2,fn:ch=>{ch.cond=cap(ch.cond+12);ch.s.res=cap(ch.s.res+3);}},
+    {ico:"🥕",n:"Zanahoria",d:"+6% cond,+2 VEL",c:1.5,fn:ch=>{ch.cond=cap(ch.cond+6);ch.s.vel=cap(ch.s.vel+2);}},
+    {ico:"💧",n:"Hidratación",d:"+5% cond",c:0.5,fn:ch=>{ch.cond=cap(ch.cond+5);}},
+    {ico:"🍎",n:"Manzana",d:"+7% cond,+2 SRT",c:1,fn:ch=>{ch.cond=cap(ch.cond+7);ch.s.srt=cap(ch.s.srt+2);}},
+    {ico:"💊",n:"Vitaminas equinas",d:"+5 todo",c:5,fn:ch=>{ch.cond=cap(ch.cond+10);Object.keys(ch.s).forEach(k=>ch.s[k]=cap(ch.s[k]+5));}}
+   ]},
+  {id:1,e:"🏇",n:"Viento Libre",t:"Criollo",sp:"caballos",
+   s:{vel:68,fue:60,res:82,srt:72},
+   comida:[
+    {ico:"🌿",n:"Hierba fresca",d:"+8% cond",c:1,fn:ch=>{ch.cond=cap(ch.cond+8);}},
+    {ico:"🌾",n:"Avena premium",d:"+12% cond",c:2,fn:ch=>{ch.cond=cap(ch.cond+12);}},
+    {ico:"🥕",n:"Zanahoria",d:"+6% cond",c:1.5,fn:ch=>{ch.cond=cap(ch.cond+6);}},
+    {ico:"💧",n:"Hidratación",d:"+5% cond",c:0.5,fn:ch=>{ch.cond=cap(ch.cond+5);}},
+    {ico:"🍎",n:"Manzana",d:"+7% cond",c:1,fn:ch=>{ch.cond=cap(ch.cond+7);}},
+    {ico:"💊",n:"Vitaminas",d:"+5 todo",c:5,fn:ch=>{ch.cond=cap(ch.cond+10);Object.keys(ch.s).forEach(k=>ch.s[k]=cap(ch.s[k]+5));}}
+   ]},
+  {id:2,e:"🥊",n:"El Cholito",t:"Boxeador",sp:"boxeo",
+   s:{vel:60,fue:82,res:72,srt:68},
+   comida:[
+    {ico:"🥩",n:"Carne roja",d:"+10% cond,+5 FUE",c:3,fn:ch=>{ch.cond=cap(ch.cond+10);ch.s.fue=cap(ch.s.fue+5);}},
+    {ico:"🍳",n:"Huevos proteicos",d:"+7% cond,+3 FUE",c:2,fn:ch=>{ch.cond=cap(ch.cond+7);ch.s.fue=cap(ch.s.fue+3);}},
+    {ico:"🥤",n:"Proteína shake",d:"+8% cond,+4 FUE",c:2.5,fn:ch=>{ch.cond=cap(ch.cond+8);ch.s.fue=cap(ch.s.fue+4);}},
+    {ico:"💧",n:"Agua+electrolitos",d:"+5% cond",c:0.5,fn:ch=>{ch.cond=cap(ch.cond+5);}},
+    {ico:"🍌",n:"Plátano energía",d:"+6% cond,+2 VEL",c:1,fn:ch=>{ch.cond=cap(ch.cond+6);ch.s.vel=cap(ch.s.vel+2);}},
+    {ico:"💊",n:"Vitaminas B12",d:"+5 todo",c:5,fn:ch=>{ch.cond=cap(ch.cond+10);Object.keys(ch.s).forEach(k=>ch.s[k]=cap(ch.s[k]+5));}}
+   ]},
+  {id:3,e:"💪",n:"La Bestia",t:"Peso Pesado",sp:"boxeo",
+   s:{vel:48,fue:94,res:76,srt:55},
+   comida:[
+    {ico:"🥩",n:"Carne roja",d:"+10% cond,+5 FUE",c:3,fn:ch=>{ch.cond=cap(ch.cond+10);ch.s.fue=cap(ch.s.fue+5);}},
+    {ico:"🍳",n:"Huevos proteicos",d:"+7% cond,+3 FUE",c:2,fn:ch=>{ch.cond=cap(ch.cond+7);ch.s.fue=cap(ch.s.fue+3);}},
+    {ico:"🥤",n:"Proteína shake",d:"+8% cond,+4 FUE",c:2.5,fn:ch=>{ch.cond=cap(ch.cond+8);ch.s.fue=cap(ch.s.fue+4);}},
+    {ico:"💧",n:"Agua",d:"+5% cond",c:0.5,fn:ch=>{ch.cond=cap(ch.cond+5);}},
+    {ico:"🍌",n:"Plátano",d:"+6% cond",c:1,fn:ch=>{ch.cond=cap(ch.cond+6);}},
+    {ico:"💊",n:"Suplementos",d:"+5 todo",c:5,fn:ch=>{ch.cond=cap(ch.cond+10);Object.keys(ch.s).forEach(k=>ch.s[k]=cap(ch.s[k]+5));}}
+   ]},
+  {id:4,e:"🏊",n:"La Chinita",t:"Nadadora",sp:"natacion",
+   s:{vel:68,fue:58,res:84,srt:74},
+   comida:[
+    {ico:"🍝",n:"Carbohidratos",d:"+10% cond,+4 RES",c:2,fn:ch=>{ch.cond=cap(ch.cond+10);ch.s.res=cap(ch.s.res+4);}},
+    {ico:"🐟",n:"Pescado omega3",d:"+8% cond,+3 VEL",c:2.5,fn:ch=>{ch.cond=cap(ch.cond+8);ch.s.vel=cap(ch.s.vel+3);}},
+    {ico:"🥗",n:"Ensalada energía",d:"+6% cond",c:1,fn:ch=>{ch.cond=cap(ch.cond+6);}},
+    {ico:"💧",n:"Hidratación",d:"+5% cond",c:0.5,fn:ch=>{ch.cond=cap(ch.cond+5);}},
+    {ico:"🍌",n:"Plátano",d:"+7% cond,+2 SRT",c:1,fn:ch=>{ch.cond=cap(ch.cond+7);ch.s.srt=cap(ch.s.srt+2);}},
+    {ico:"💊",n:"Vitaminas acuáticas",d:"+5 todo",c:5,fn:ch=>{ch.cond=cap(ch.cond+10);Object.keys(ch.s).forEach(k=>ch.s[k]=cap(ch.s[k]+5));}}
+   ]},
+  {id:5,e:"🏃",n:"El Chasqui",t:"Corredor Inca",sp:"carrera",
+   s:{vel:84,fue:62,res:74,srt:62},
+   comida:[
+    {ico:"🍝",n:"Pasta energética",d:"+9% cond,+3 VEL",c:2,fn:ch=>{ch.cond=cap(ch.cond+9);ch.s.vel=cap(ch.s.vel+3);}},
+    {ico:"🍌",n:"Plátano",d:"+7% cond,+2 VEL",c:1,fn:ch=>{ch.cond=cap(ch.cond+7);ch.s.vel=cap(ch.s.vel+2);}},
+    {ico:"🥤",n:"Bebida isotónica",d:"+8% cond",c:1.5,fn:ch=>{ch.cond=cap(ch.cond+8);}},
+    {ico:"💧",n:"Agua pura",d:"+5% cond",c:0.5,fn:ch=>{ch.cond=cap(ch.cond+5);}},
+    {ico:"🍊",n:"Naranja vitamina C",d:"+6% cond,+2 SRT",c:1,fn:ch=>{ch.cond=cap(ch.cond+6);ch.s.srt=cap(ch.s.srt+2);}},
+    {ico:"💊",n:"Vitaminas atleta",d:"+5 todo",c:5,fn:ch=>{ch.cond=cap(ch.cond+10);Object.keys(ch.s).forEach(k=>ch.s[k]=cap(ch.s[k]+5));}}
+   ]},
+];
+
+function renderChamps(){
+  document.getElementById("champsGrid").innerHTML=CHAMPS.map(c=>`
+    <div class="cc ${selId===c.id?"sel":""}" onclick="pickChamp(${c.id})">
+      <span class="ce">${c.e}</span>
+      <div class="cn">${c.n}</div>
+      <div class="ct">${c.t}</div>
+      ${Object.entries(c.s).map(([k,v])=>`
+        <div class="srow2"><span class="slbl2">${k.toUpperCase()}</span>
+        <div class="sbar2"><div style="width:${v}%;height:100%;border-radius:2px;background:${sc(v)}"></div></div>
+        </div>`).join("")}
+      <div style="height:3px;background:var(--bg);border-radius:2px;margin-top:4px;overflow:hidden"><div style="width:1%;height:100%;background:var(--red);border-radius:2px"></div></div>
+      <div style="font-size:8px;color:var(--red);margin-top:2px">Cond: 1%</div>
+    </div>`).join("");
+}
+
+function pickChamp(id){selId=id;renderChamps();}
+
+function confirmarChamp(){
+  if(selId===null){notif("Elige un campeón primero","fail");return;}
+  const base=CHAMPS[selId];
+  myChamp={...base,s:{...base.s},cond:1,foodUsed:{}};
+  notif(`¡${myChamp.n} es tu campeón! Aliméntalo — está al 1%`,"info");
+  document.getElementById("panelCuidar").style.display="block";
+  document.getElementById("champNameTitle").textContent=myChamp.n+" "+myChamp.e;
+  document.getElementById("champNameFood").textContent=myChamp.n;
+  renderCondicion();renderStats();renderFood();
+}
+
+function renderCondicion(){
+  if(!myChamp)return;
+  const v=myChamp.cond;
+  const col=condColor(v);
+  document.getElementById("condPct").textContent=Math.round(v)+"%";
+  document.getElementById("condPct").style.color=col;
+  document.getElementById("condFill").style.width=v+"%";
+  document.getElementById("condFill").style.background=col;
+  document.getElementById("condStatus").textContent=condText(v);
+  document.getElementById("condStatus").style.color=col;
+}
+
+function renderStats(){
+  if(!myChamp)return;
+  document.getElementById("statsDisplay").innerHTML=
+    [["Velocidad","vel","#4d9fff"],["Fuerza","fue","#ff4d4d"],["Resistencia","res","#00d68f"],["Suerte","srt","#FFB800"]].map(([l,k,c])=>`
+      <div class="stat-row">
+        <span class="stat-lbl">${l}</span>
+        <div class="stat-bar"><div class="stat-fill" style="width:${Math.min(myChamp.s[k],100)}%;background:${c}"></div></div>
+        <span class="stat-val" style="color:${c}">${Math.round(myChamp.s[k])}</span>
+      </div>`).join("");
+}
+
+function renderFood(){
+  if(!myChamp)return;
+  document.getElementById("foodGrid").innerHTML=myChamp.comida.map((f,i)=>`
+    <div class="food-item" onclick="doFood(${i})">
+      <div class="food-ico">${f.ico}</div>
+      <div>
+        <div class="food-name">${f.n}</div>
+        <div class="food-desc">${f.d}</div>
+        <div class="food-cost">${fmt(f.c)}</div>
+      </div>
+    </div>`).join("");
+}
+
+function doFood(i,inRace=false){
+  if(!myChamp){notif("Elige tu campeón primero","fail");return;}
+  const f=myChamp.comida[i];
+  if(soles<f.c){notif("Sin saldo. Recarga primero","fail");return;}
+  soles-=f.c;f.fn(myChamp);upd();
+  if(inRace){
+    addNarr(`🍽️ ¡${myChamp.n} recibe ${f.ico} ${f.n}! ${f.d}`,"food");
+    updateRaceLanes();
+  } else {
+    renderCondicion();renderStats();
+    notif(`${f.ico} ${f.n} aplicado! ${f.d}`);
+  }
+}
+
+// ============ SALAS ============
+function crearSala(){
+  if(!myChamp){notif("Elige tu campeón primero","fail");return;}
+  if(myChamp.cond<5){notif("Campeón moribundo — aliméntalo primero","fail");return;}
+  const nombre=document.getElementById("salaName").value.trim()||"Sala "+(salas.length+1);
+  const tipo=document.getElementById("salaType").value;
+  const apuesta=parseFloat(document.getElementById("salaApuesta").value);
+  const maxJ=parseInt(document.getElementById("salaMax").value);
+  if(!apuesta||apuesta<1){notif("Mínimo S/. 1","fail");return;}
+  if(soles<apuesta){notif("Sin saldo suficiente","fail");return;}
+  soles-=apuesta;upd();
+  const sala={id:Date.now(),nombre,tipo,apuesta,maxJ,estado:"esperando",
+    jugadores:[{e:myChamp.e,n:"Tú",apuesta,s:{...myChamp.s},cond:myChamp.cond,comida:myChamp.comida,esYo:true,pos:2,power:0}]
+  };
+  salas.unshift(sala);
+  notif(`Sala creada! Comparte: arena-champions.vercel.app`,"info");
+  salaActivaId=sala.id;
+  renderSalaActiva();
+  goTab("sala",document.querySelectorAll(".tab")[2]);
+  document.querySelectorAll(".tab").forEach((t,i)=>{if(i!==2)t.classList.remove("on");});
+}
+
+function renderRooms(){
+  const el=document.getElementById("roomList");
+  if(!salas.length){el.innerHTML='<div style="text-align:center;padding:1.5rem;color:var(--text3);font-size:11px">No hay salas</div>';return;}
+  el.innerHTML=salas.slice(0,10).map(s=>{
+    const pozo=s.apuesta*s.jugadores.length;
+    const bc=s.estado==="esperando"?"bw":s.estado==="jugando"?"bl":"bd";
+    const bt=s.estado==="esperando"?"⏳ Esperando":s.estado==="jugando"?"🔴 En vivo":"✅ Fin";
+    return`<div class="room-row" onclick="entrarSala(${s.id})">
+      <div style="font-size:24px">${TIPOS[s.tipo]}</div>
+      <div style="flex:1">
+        <div style="font-size:12px;font-weight:700">${s.nombre}</div>
+        <div style="font-size:10px;color:var(--text2)">${TNOMBRE[s.tipo]} · ${s.jugadores.length}/${s.maxJ} jugadores · ${fmt(s.apuesta)}/persona</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:12px;font-weight:700;color:var(--gold)">${fmt(pozo)}</div>
+        <span class="badge ${bc}">${bt}</span>
+      </div>
+    </div>`;}).join("");
+}
+
+function entrarSala(id){
+  if(!myChamp){notif("Primero elige tu campeón","fail");return;}
+  salaActivaId=id;renderSalaActiva();
+}
+
+function renderSalaActiva(){
+  // Solo mostrar info de la sala activa en la pestaña sala
+  const sala=salas.find(s=>s.id===salaActivaId);
+  if(!sala)return;
+  const pozo=sala.apuesta*sala.jugadores.length;
+  const comision=pozo*CFG.comision;
+  const premio=pozo-comision;
+
+  // Agregar panel de sala activa debajo de las salas
+  let existing=document.getElementById("salaActivaPanel");
+  if(!existing){
+    existing=document.createElement("div");
+    existing.id="salaActivaPanel";
+    document.getElementById("sec-sala").appendChild(existing);
+  }
+  existing.innerHTML=`
+    <div class="card" style="border-color:var(--gold-dark)">
+      <div class="card-title">${TIPOS[sala.tipo]} ${sala.nombre} — Tu sala</div>
+      ${sala.jugadores.length<2?`<div style="background:#001520;border:1px solid #4d9fff33;border-radius:var(--radius-sm);padding:10px;text-align:center;margin-bottom:9px">
+        <div style="font-size:16px;margin-bottom:4px">⏳</div>
+        <div style="font-size:11px;font-weight:700;color:var(--blue)">Esperando más jugadores...</div>
+        <div style="font-size:10px;color:var(--text2);margin-top:3px">Comparte: <strong style="color:var(--green)">arena-champions.vercel.app</strong></div>
+      </div>`:""}
+      <div class="pozo-box">
+        <div class="pozo-lbl">Pozo Total</div>
+        <div class="pozo-num">${fmt(pozo)}</div>
+        <div class="pozo-meta">
+          <div class="pm"><div class="pm-v" style="color:var(--green)">${fmt(premio)}</div><div class="pm-l">Al ganador</div></div>
+          <div class="pm"><div class="pm-v" style="color:var(--gold)">${fmt(comision)}</div><div class="pm-l">Casa 15%</div></div>
+          <div class="pm"><div class="pm-v">${sala.jugadores.length}/${sala.maxJ}</div><div class="pm-l">Jugadores</div></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px">
+        ${sala.jugadores.map(j=>`
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:7px 3px;text-align:center">
+            <div style="font-size:20px">${j.e}</div>
+            <div style="font-size:9px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${j.n}</div>
+            <div style="font-size:9px;color:var(--green)">${fmt(j.apuesta)}</div>
+            <div style="font-size:8px;color:${condColor(j.cond||1)}">${Math.round(j.cond||1)}%</div>
+          </div>`).join("")}
+        ${Array.from({length:Math.max(0,Math.min(4,sala.maxJ)-sala.jugadores.length)},()=>`<div style="background:var(--bg);border:1px dashed var(--border2);border-radius:var(--radius-sm);padding:7px 3px;text-align:center;color:var(--text3);font-size:9px;display:flex;align-items:center;justify-content:center;min-height:65px">Libre</div>`).join("")}
+      </div>
+      <button class="btn btn-red btn-full" onclick="iniciarCompetencia()" ${sala.jugadores.length<2?"disabled style='opacity:.5'":" "}>
+        ${sala.jugadores.length<2?"⏳ Esperando jugadores...":"🚀 ¡Iniciar competencia en pantalla completa!"}
+      </button>
+    </div>`;
+}
+
+// ============ NARRACIÓN ============
+const NARR={
+  caballos:{
+    normal:["Los caballos salen del cajón a toda velocidad","El hipódromo retumba con los cascos","Los jinetes aprietan las riendas en la curva","El pelotón se separa — los débiles caen","¡Galope tendido en la recta!","El viento de cara complica la vuelta","La multitud enloquece en las tribunas","¡Los favoritos se disputan el primer lugar!","Recta final — todo o nada — ¡a fondo!"],
+    evento:["⚠️ ¡TROPIEZO en la valla! Pierde terreno","💧 El barro frena al caballo","🌬️ Viento cruzado — el jinete lucha","😤 El caballo se resiste — problema","🦵 Señales de cansancio en la vuelta 3"],
+    empate:["¡FOTO FINISH — demasiado cerca!","El jurado revisa la grabación...","¡Milímetros separan a los dos campeones!"]
+  },
+  boxeo:{
+    normal:["¡Suena la campana! Los boxeadores se miden","Un jab rápido conecta en el rostro","Golpe al cuerpo — se dobla pero aguanta","Los dos guerreros intercambian golpes","El favorito presiona en las cuerdas","Un uppercut que sacude el estadio","El árbitro separa — ¡sigue el combate!","Round intenso — los segundos marcan el ritmo"],
+    evento:["⚠️ ¡KNOCKDOWN! El árbitro cuenta...","🩸 Corte en la ceja — el médico revisa","😵 El boxeador tambalea — casi KO","🤕 Golpe bajo — el árbitro advierte"],
+    empate:["¡Los jueces no se ponen de acuerdo!","Empate técnico — ronda extra","¡El público no da crédito!"]
+  },
+  natacion:{
+    normal:["¡El cañonazo de salida!","Estilo libre — el agua hierve","Mariposa — el más difícil de todos","Viraje perfecto — gana medio cuerpo","Espalda — brazadas elegantes y potentes","El muro de llegada está cerca","Pecho — la técnica marca la diferencia","¡Pulmones al límite — aguanta!"],
+    evento:["⚠️ Calambre en el cuarto estilo","💧 Traga agua en el viraje","😤 Pierde el ritmo en la brazada","🌊 La corriente complica la ruta"],
+    empate:["¡Los dos tocan el muro al mismo tiempo!","El cronómetro dice 0.001 segundos","¡Necesitamos ronda extra!"]
+  },
+  carrera:{
+    normal:["¡Bang! La pistola — salen todos","Vuelta 1 — el pelotón compacto","El ritmo sube — los débiles se rezagan","La estrategia empieza a verse","Vuelta 2 — el ataque solitario","Recta final — el sprint de la gloria","Los brazos bombean — los pulmones gritan"],
+    evento:["⚠️ Tropiezo en la pista — se recupera","💨 Calambres a mitad de carrera","😰 El ritmo cae — el cansancio pasa factura","🌧️ La lluvia moja la pista"],
+    empate:["¡Llegan juntos a la meta!","El juez de llegada pide repetición","¡Vuelta extra de desempate!"]
+  }
+};
+
+function getNarr(tipo,tipo2="normal"){
+  const arr=NARR[tipo]?.[tipo2]||NARR.carrera[tipo2];
+  return arr[Math.floor(Math.random()*arr.length)];
+}
+
+// ============ COMPETENCIA FULLSCREEN ============
+let racePositions=[];
+let racePowers=[];
+let raceJugadores=[];
+let raceSala=null;
+let foodUsedInRace={};
+
+function addNarr(msg,type="normal"){
+  const box=document.getElementById("raceNarr");
+  if(!box)return;
+  const d=document.createElement("div");
+  d.className="narr-line narr-"+type;
+  const time=new Date().toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  d.textContent=`[${time}] ${msg}`;
+  box.appendChild(d);
+  box.scrollTop=box.scrollHeight;
+}
+
+function updateRaceLanes(){
+  if(!raceJugadores)return;
+  raceJugadores.forEach((j,i)=>{
+    const condEl=document.getElementById("lc"+i);
+    if(condEl){condEl.style.width=Math.max(j.cond,0)+"%";condEl.style.background=condColor(j.cond);}
+  });
+}
+
+function buildRaceTrack(jug,tipo){
+  const area=document.getElementById("raceTrackArea");
+  const laneClass=tipo==="caballos"?"horse":tipo==="boxeo"?"boxer":tipo==="natacion"?"swimmer":"";
+  area.innerHTML=`<div class="race-bg"></div>`+jug.map((j,i)=>`
+    <div class="track-lane ${laneClass}" id="tl${i}">
+      <div class="lane-info">
+        <span class="lane-emoji">${j.e}</span>
+        <div class="lane-pname">${j.n}</div>
+        <div class="lane-cond-mini"><div class="lane-cond-fill" id="lc${i}" style="width:${j.cond}%;background:${condColor(j.cond)}"></div></div>
+      </div>
+      <div class="lane-track" id="lt${i}">
+        <div class="race-runner ${tipo==="caballos"?"horse":""}" id="r${i}" style="left:2%">${j.e}</div>
+        <div class="race-finish"></div>
+        <div class="dist-marker" style="left:25%"></div>
+        <div class="dist-marker" style="left:50%"></div>
+        <div class="dist-marker" style="left:75%"></div>
+      </div>
+      ${j.esYo?`<div class="food-overlay" id="fo${i}">
+        ${j.comida.map((f,fi)=>`
+          <div onclick="doFood(${fi},true)" title="${f.n} — ${fmt(f.c)}">
+            <div class="food-btn">${f.ico}</div>
+            <div class="food-btn-lbl">${f.n.slice(0,6)}</div>
+            <div class="food-cost-lbl">${fmt(f.c)}</div>
+          </div>`).join("")}
+      </div>`:""}
+    </div>`).join("");
+}
+
+function calcPow(s,cond,tipo){
+  const w={caballos:{vel:.38,fue:.18,res:.32,srt:.12},boxeo:{vel:.12,fue:.52,res:.24,srt:.12},natacion:{vel:.22,fue:.18,res:.42,srt:.18},carrera:{vel:.52,fue:.14,res:.26,srt:.08}};
+  const wt=w[tipo]||w.carrera;
+  const base=Object.entries(wt).reduce((sum,[k,v])=>sum+(s[k]||50)*v,0);
+  const condMult=(cond/100)*0.85+0.15;
+  return base*condMult;
+}
+
+async function iniciarCompetencia(esDesempate=false){
+  if(racing)return;
+  const sala=salas.find(s=>s.id===salaActivaId);
+  if(!sala)return;
+  if(sala.jugadores.length<2&&!esDesempate){notif("Mínimo 2 jugadores reales","fail");return;}
+
+  racing=true;
+  if(!esDesempate)sala.estado="jugando";
+  raceSala=sala;
+  raceJugadores=sala.jugadores;
+  const tipo=sala.tipo;
+  const pozo=sala.apuesta*sala.jugadores.length;
+  const comision=pozo*CFG.comision;
+  const premio=pozo-comision;
+  const vueltas=tipo==="caballos"?4:tipo==="boxeo"?6:tipo==="natacion"?4:3;
+  const vueltaLabel=tipo==="boxeo"?"Round":tipo==="natacion"?"Estilo":"Vuelta";
+
+  // Abrir fullscreen
+  const fs=document.getElementById("raceFS");
+  fs.classList.add("show");
+  document.getElementById("raceTitle").textContent=TIPOS[tipo]+" "+TNOMBRE[tipo].toUpperCase()+(esDesempate?" — DESEMPATE":"");
+  document.getElementById("raceRound").textContent=`${vueltaLabel} 1/${vueltas}`;
+  document.getElementById("racePozoLbl").textContent="Pozo: "+fmt(pozo);
+  document.getElementById("raceJugLbl").textContent=raceJugadores.length+" jugadores";
+  document.getElementById("raceNarr").innerHTML="";
+
+  buildRaceTrack(raceJugadores,tipo);
+  racePositions=raceJugadores.map(()=>2);
+  racePowers=raceJugadores.map(j=>calcPow(j.s,j.cond,tipo));
+
+  addNarr(`🏁 ¡COMIENZA ${TNOMBRE[tipo].toUpperCase()}${esDesempate?" DESEMPATE":""}!`,"event");
+  addNarr(getNarr(tipo,"normal"),"event");
+  await new Promise(r=>setTimeout(r,800));
+
+  // VUELTAS
+  const TARGET=84;
+  const stepsPerLap=35;
+  let vueltaScores=raceJugadores.map(()=>0);
+
+  for(let vuelta=1;vuelta<=vueltas;vuelta++){
+    document.getElementById("raceRound").textContent=`${vueltaLabel} ${vuelta}/${vueltas}`;
+    addNarr(`📍 ${vueltaLabel} ${vuelta} — ${getNarr(tipo,"normal")}`,"event");
+    racePositions.fill(2);
+    raceJugadores.forEach((_,i)=>{const el=document.getElementById("r"+i);if(el)el.style.left="2%";});
+    await new Promise(r=>setTimeout(r,500));
+
+    for(let step=0;step<stepsPerLap;step++){
+      await new Promise(r=>setTimeout(r,85));
+
+      // Condicion baja durante carrera
+      if(step%10===0){
+        raceJugadores.forEach((j,i)=>{
+          j.cond=cap(j.cond-0.8);
+          updateRaceLanes();
+        });
+      }
+
+      racePowers=raceJugadores.map(j=>calcPow(j.s,j.cond,tipo));
+
+      raceJugadores.forEach((j,i)=>{
+        if(racePositions[i]>=TARGET)return;
+        const maxP=Math.max(...racePowers);
+        const eventoMalo=Math.random()<0.05;
+        let spd=(racePowers[i]/maxP)*(TARGET/28)*(0.45+Math.random()*1.1);
+        if(eventoMalo){
+          spd*=0.05;
+          if(step%7===0){addNarr(`${raceJugadores[i].e} ${raceJugadores[i].n}: ${getNarr(tipo,"evento")}`,"danger");}
+        }
+        racePositions[i]=Math.min(racePositions[i]+spd,TARGET);
+        const el=document.getElementById("r"+i);
+        if(el)el.style.left=racePositions[i]+"%";
+      });
+
+      // Narración espontánea
+      if(step===15)addNarr(getNarr(tipo,"normal"));
+      if(step===25&&Math.random()<.5)addNarr(getNarr(tipo,"normal"));
+    }
+
+    // Ganador de esta vuelta
+    const maxPosVuelta=Math.max(...racePositions);
+    const vueltaWinners=racePositions.map((p,i)=>({i,p})).filter(x=>Math.abs(x.p-maxPosVuelta)<2);
+    vueltaWinners.forEach(w=>{vueltaScores[w.i]++;});
+    addNarr(`✅ ${vueltaLabel} ${vuelta}: ${raceJugadores[vueltaWinners[0].i].e} ${raceJugadores[vueltaWinners[0].i].n} va primero`);
+    await new Promise(r=>setTimeout(r,600));
+  }
+
+  // Determinar ganador final — el que ganó más vueltas + poder base
+  const finalPowers=raceJugadores.map((j,i)=>calcPow(j.s,j.cond,tipo)+(vueltaScores[i]*8)+(Math.random()*12-6));
+  const maxFP=Math.max(...finalPowers);
+  const ganadores=finalPowers.map((p,i)=>({i,p})).filter(x=>Math.abs(x.p-maxFP)<1.5);
+
+  // EMPATE — ronda extra
+  if(ganadores.length>1){
+    addNarr(`⚡ ¡EMPATE! ${ganadores.map(g=>raceJugadores[g.i].n).join(" vs ")} — ¡RONDA EXTRA DE DESEMPATE!`,"danger");
+    await new Promise(r=>setTimeout(r,2000));
+    racing=false;
+    // Ronda de desempate rápida
+    await desempate(sala,ganadores.map(g=>g.i),pozo,comision,premio,tipo);
+    return;
+  }
+
+  const winIdx=finalPowers.indexOf(maxFP);
+  await mostrarResultado(sala,winIdx,pozo,comision,premio,tipo,vueltas,vueltaLabel);
+}
+
+async function desempate(sala,idxs,pozo,comision,premio,tipo){
+  const jug=sala.jugadores;
+  addNarr(`🔥 DESEMPATE: solo compiten ${idxs.map(i=>jug[i].n).join(" y ")}`,"event");
+  await new Promise(r=>setTimeout(r,1000));
+
+  // Carrera corta de desempate
+  const TARGET=84;
+  const steps=20;
+  const dPowers=idxs.map(i=>calcPow(jug[i].s,jug[i].cond,tipo)+(Math.random()*20-10));
+  const maxDP=Math.max(...dPowers);
+  idxs.forEach(i=>{const el=document.getElementById("r"+i);if(el)el.style.left="2%";});
+  const dPos=idxs.map(()=>2);
+
+  for(let s=0;s<steps;s++){
+    await new Promise(r=>setTimeout(r,120));
+    idxs.forEach((idx,di)=>{
+      if(dPos[di]>=TARGET)return;
+      const spd=(dPowers[di]/maxDP)*(TARGET/18)*(0.6+Math.random()*.8);
+      dPos[di]=Math.min(dPos[di]+spd,TARGET);
+      const el=document.getElementById("r"+idx);
+      if(el)el.style.left=dPos[di]+"%";
+    });
+  }
+
+  const dWinDi=dPowers.indexOf(maxDP);
+  const winIdx=idxs[dWinDi];
+  addNarr(`🏆 DESEMPATE: ¡${jug[winIdx].e} ${jug[winIdx].n} GANA!`,"win");
+  await new Promise(r=>setTimeout(r,800));
+  await mostrarResultado(sala,winIdx,pozo,comision,premio,tipo,1,"Desempate");
+}
+
+async function mostrarResultado(sala,winIdx,pozo,comision,premio,tipo,vueltas,vueltaLabel){
+  const jug=sala.jugadores;
+  const winner=jug[winIdx];
+  casaTotal+=comision;totalPartidas++;totalPozo+=pozo;
+  const yoGane=winner.esYo;
+  if(yoGane)soles+=premio;
+  if(myChamp)myChamp.cond=cap(myChamp.cond-12);
+  sala.estado="finalizada";upd();
+  historial.unshift({sala:sala.nombre,tipo,winner:winner.n,yoGane,pozo,premio,comision,jugadores:jug.length,fecha:new Date().toLocaleTimeString()});
+
+  addNarr(`🏆 CAMPEÓN: ${winner.e} ${winner.n} — ${vueltas} ${vueltaLabel}${vueltas>1?"s":""} disputados`,"win");
+  await new Promise(r=>setTimeout(r,1500));
+
+  // Cerrar fullscreen y mostrar resultado
+  document.getElementById("raceFS").classList.remove("show");
+  const ov=document.getElementById("resultOverlay");
+  const box=document.getElementById("resultBox");
+  box.innerHTML=`
+    <span class="result-ico">${yoGane?"🏆":"😔"}</span>
+    <div class="result-title" style="color:${yoGane?"var(--green)":"var(--red)"}">${yoGane?"¡GANASTE!":"NO FUE ESTA VEZ"}</div>
+    <div class="result-sub">
+      <strong>${TIPOS[tipo]} ${TNOMBRE[tipo]}</strong><br>
+      Ganó: ${winner.e} ${winner.n}<br>
+      ${yoGane?`<span style="color:var(--green);font-size:18px;font-weight:700">+${fmt(premio)}</span> en tu saldo`:`Apostado: −${fmt(sala.apuesta)}`}<br>
+      Pozo total: ${fmt(pozo)} · Casa 15%: ${fmt(comision)}<br>
+      ${yoGane?`<span style="color:var(--green)">Para retirar escríbenos al WhatsApp con tu ID: ${MY_ID}</span>`:`Tu campeón bajó condición. Aliméntalo antes de volver.`}
+    </div>
+    <div style="display:flex;gap:8px;margin-top:4px">
+      ${yoGane?`<button class="btn btn-green btn-full" onclick="retiroWA()"  style="flex:1">💰 Retirar por WhatsApp</button>`:""}
+      <button class="btn btn-ghost btn-full" onclick="cerrarResult()" style="flex:1">Cerrar</button>
+    </div>`;
+  ov.classList.add("show");
+  racing=false;
+  renderCondicion();
+}
+
+function cerrarResult(){
+  document.getElementById("resultOverlay").classList.remove("show");
+  renderRooms();
+}
+
+function retiroWA(){
+  const msg=`Hola Osmar! Quiero retirar mis ganancias. Mi ID: ${MY_ID}. Saldo actual: ${fmt(soles)}`;
+  window.open(`https://wa.me/${CFG.waNum}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+
+// ============ RECARGAS ============
+const RECARGAS=[
+  {amt:1,lbl:"Prueba",bonus:0},{amt:5,lbl:"Básico",bonus:0},
+  {amt:10,lbl:"Starter",bonus:1},{amt:20,lbl:"Popular",bonus:3},
+  {amt:50,lbl:"Pro",bonus:8},{amt:100,lbl:"Champion",bonus:20},
+];
+function initRecargas(){
+  document.getElementById("recGrid").innerHTML=RECARGAS.map((r,i)=>`
+    <div class="ritem" id="ri${i}" onclick="selRec(${i})">
+      <div class="r-amt">${fmt(r.amt)}</div>
+      <div class="r-lbl">${r.lbl}</div>
+      ${r.bonus>0?`<div class="r-bonus">+${fmt(r.bonus)}</div>`:""}
+    </div>`).join("");
+}
+function selRec(i){
+  document.querySelectorAll(".ritem").forEach(r=>r.classList.remove("sel"));
+  document.getElementById("ri"+i).classList.add("sel");
+  const r=RECARGAS[i];recSelAmt=r.amt;recSelBonus=r.bonus;
+  document.getElementById("recSelBox").style.display="block";
+  document.getElementById("recSelAmt").textContent=fmt(r.amt);
+  document.getElementById("recSelBonus").textContent=r.bonus>0?`Recibirás ${fmt(r.amt+r.bonus)} en tu cuenta`:`Recibirás ${fmt(r.amt)}`;
+}
+function abrirWA(){
+  const b=recSelBonus>0?` (+${fmt(recSelBonus)} de bono)`:"";
+  const msg=`Hola Osmar! Quiero recargar ${recSelAmt>0?fmt(recSelAmt):"saldo"}${b} en Arena Champions. Mi ID de jugador: ${MY_ID}. Adjunto captura de pago.`;
+  window.open(`https://wa.me/${CFG.waNum}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+
+// ============ HISTORIAL ============
+function renderHist(){
+  document.getElementById("stP").textContent=totalPartidas;
+  document.getElementById("stA").textContent=fmt(totalPozo);
+  document.getElementById("stC").textContent=fmt(casaTotal);
+  const el=document.getElementById("histContent");
+  if(!historial.length){el.innerHTML='<div style="text-align:center;padding:1.5rem;color:var(--text3);font-size:11px">Sin partidas aún</div>';return;}
+  el.innerHTML=historial.slice(0,15).map(h=>`
+    <div class="hist-row">
+      <div>
+        <div style="font-size:12px;font-weight:700">${TIPOS[h.tipo]} ${h.sala}</div>
+        <div style="font-size:10px;color:var(--text2)">${h.jugadores} jug · Ganó: ${h.winner} · ${h.fecha}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:12px;font-weight:700;color:${h.yoGane?"#00d68f":"#ff4d4d"}">${h.yoGane?"+"+fmt(h.premio):"-"+fmt(h.pozo/h.jugadores)}</div>
+        <div style="font-size:9px;color:var(--gold)">Casa:+${fmt(h.comision)}</div>
+      </div>
+    </div>`).join("");
+}
+
+// ============ ADMIN ============
+function adminAcreditar(){
+  const pass=document.getElementById("adminPass").value;
+  const ref=document.getElementById("adminId").value.trim();
+  const monto=parseFloat(document.getElementById("adminMonto").value);
+  if(pass!==CFG.adminPass){notif("Contraseña incorrecta","fail");return;}
+  if(!monto||monto<0.5){notif("Monto inválido","fail");return;}
+  soles+=monto;upd();
+  notif(`✅ Acreditado ${fmt(monto)} al jugador ID: ${ref||"?"}`);
+  document.getElementById("adminId").value="";
+  document.getElementById("adminMonto").value="";
+  document.getElementById("adminPass").value="";
+}
+
+// ============ INIT ============
+renderChamps();initRecargas();renderTut();upd();
+setTimeout(()=>{
+  if(!localStorage.getItem("ac_tut2")){
+    document.getElementById("tutOverlay").style.display="flex";
+    localStorage.setItem("ac_tut2","1");
+  }
+},700);
+</script>
+</body>
+</html>
